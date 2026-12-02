@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCC NEET UG Counseling - Refundable Security Deposit Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        mcc: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Prototype Banner -->
+    <div class="bg-amber-100 border-b border-amber-300 text-amber-900 px-4 py-1.5 text-center text-xs sm:text-sm font-medium flex items-center justify-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-amber-500 text-white uppercase tracking-wider">
+           MCC NEET UG 2026 Round II fee payment portal.
+        </span>
+        <span></span>
+    </div>
+
+    <!-- Official-Style Academic / Government Header -->
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 text-center sm:text-left">
+                <!-- Emblem / Academic Icon -->
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-mcc-900 text-white flex items-center justify-center shadow-md shrink-0">
+                    <i class="fa-solid fa-staff-snake text-2xl sm:text-3xl text-sky-300"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-mcc-700">Directorate General of Health Services • Ministry of Health & Family Welfare</p>
+                    <h1 class="text-lg sm:text-2xl font-bold text-slate-900 leading-tight">
+                        Medical Counseling Committee (MCC)
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium">NEET UG Counseling Payment Portal • Academic Session</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 self-end sm:self-center">
+                <div class="text-right hidden md:block">
+                    <span class="block text-xs text-slate-500">Counseling Round</span>
+                    <span class="text-sm font-bold text-mcc-800">Round II (UG Medical 2026)</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Gateway Online
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Custom Notification Toast / Message Box (Replaces alert()) -->
+        <div id="messageBox" class="hidden mb-6 p-4 rounded-xl border flex items-start justify-between gap-3 transition-all duration-300 shadow-sm" role="alert">
+            <div class="flex items-start gap-3">
+                <i id="messageIcon" class="fa-solid fa-circle-info mt-0.5 text-lg"></i>
+                <div>
+                    <h3 id="messageTitle" class="font-semibold text-sm">Notification</h3>
+                    <p id="messageBody" class="text-sm mt-0.5"></p>
+                </div>
+            </div>
+            <button type="button" onclick="hideMessage()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- PAYMENT FORM VIEW -->
+        <div id="paymentPortalView" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Column: Student Details, Phone Verification & Payment Methods (8 cols) -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- Section 1: Student Details & Phone Verification -->
+                <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-mcc-900 px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5 text-white">
+                            <span class="w-7 h-7 rounded-lg bg-mcc-700 flex items-center justify-center text-sm font-bold">1</span>
+                            <h2 class="font-semibold text-base sm:text-lg">Candidate Details & Registered Mobile Verification</h2>
+                        </div>
+                        <span class="text-xs text-sky-200 hidden sm:inline">All fields are mandatory</span>
+                    </div>
+
+                    <form id="counselingForm" class="p-6 space-y-6" novalidate>
+                        <!-- Student Information Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Candidate Full Name -->
+                            <div>
+                                <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Candidate Full Name <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" id="studentName" name="studentName" placeholder="As per NEET UG Admit Card" required
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-mcc-600 focus:border-mcc-600 transition">
+                                </div>
+                                <p id="nameError" class="hidden text-xs text-rose-600 mt-1">Please enter the candidate's full name.</p>
+                            </div>
+
+                            <!-- NEET UG Roll Number -->
+                            <div>
+                                <label for="neetRollNo" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    NEET UG Roll Number <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-id-card"></i>
+                                    </span>
+                                    <input type="text" id="neetRollNo" name="neetRollNo" maxlength="10" placeholder="10-digit Roll No. (e.g. 2404105892)" required
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-mcc-600 focus:border-mcc-600 transition">
+                                </div>
+                                <p id="rollError" class="hidden text-xs text-rose-600 mt-1">Enter a valid 10-digit numeric NEET UG Roll Number.</p>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div>
+                                <label for="studentEmail" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Registered Email Address <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </span>
+                                    <input type="email" id="studentEmail" name="studentEmail" placeholder="candidate@example.com" required
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-mcc-600 focus:border-mcc-600 transition">
+                                </div>
+                                <p id="emailError" class="hidden text-xs text-rose-600 mt-1">Please enter a valid email address.</p>
+                            </div>
+
+                            <!-- Category Selection -->
+                            <div>
+                                <label for="studentCategory" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                    Candidate Category <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                    </span>
+                                    <select id="studentCategory" name="studentCategory" required
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-mcc-600 focus:border-mcc-600 transition">
+                                        <option value="">-- Select Category --</option>
+                                        <option value="UR / General">UR (Unreserved / General)</option>
+                                        <option value="EWS">GEN-EWS (Economically Weaker Section)</option>
+                                        <option value="OBC-NCL">OBC-NCL (Other Backward Classes)</option>
+                                        <option value="SC">SC (Scheduled Caste)</option>
+                                        <option value="ST">ST (Scheduled Tribe)</option>
+                                        <option value="PwD">PwD (Persons with Benchmark Disabilities)</option>
+                                    </select>
+                                </div>
+                                <p id="categoryError" class="hidden text-xs text-rose-600 mt-1">Please select your counseling category.</p>
+                            </div>
+                        </div>
+
+                        <!-- Divider -->
+                        <hr class="border-slate-200">
+
+                        <!-- Registered Phone Number Verification Column / Box -->
+                        <div class="bg-mcc-50/70 rounded-xl p-5 border border-mcc-200">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                                <label for="phoneInput" class="block text-sm font-bold text-mcc-900">
+                                    Registered Phone Number Verification <span class="text-rose-500">*</span>
+                                </label>
+                                <span class="text-xs text-mcc-700 font-medium">
+                                    <i class="fa-solid fa-shield-halved mr-1"></i>Demo Hint: Use <code class="bg-white px-1.5 py-0.5 rounded border border-mcc-200 font-bold">Reg. Ph. Number</code>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-3">
+                                Enter the 10-digit mobile number registered during NTA NEET UG application and click Verify Number to unlock payment.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <div class="relative flex-grow">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-semibold text-sm border-r border-slate-200 pr-2.5">
+                                        +91
+                                    </span>
+                                    <input type="tel" id="phoneInput" maxlength="10" placeholder="Enter 10-digit mobile number"
+                                        class="w-full pl-14 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono tracking-wide focus:outline-none focus:ring-2 focus:ring-mcc-600 focus:border-mcc-600 transition">
+                                </div>
+                                <button type="button" id="verifyPhoneBtn"
+                                    class="px-5 py-2.5 rounded-xl bg-mcc-700 hover:bg-mcc-800 active:bg-mcc-900 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                                    <i class="fa-solid fa-check-double"></i>
+                                    <span>Verify Number</span>
+                                </button>
+                            </div>
+
+                            <!-- Dynamic Verification Feedback Status -->
+                            <div id="phoneVerificationFeedback" class="hidden mt-3 p-3 rounded-xl text-sm font-medium flex items-center gap-2.5">
+                                <i id="phoneStatusIcon" class="text-base"></i>
+                                <span id="phoneStatusText"></span>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Section 2: Payment Methods -->
+                <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-mcc-900 px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5 text-white">
+                            <span class="w-7 h-7 rounded-lg bg-mcc-700 flex items-center justify-center text-sm font-bold">2</span>
+                            <h2 class="font-semibold text-base sm:text-lg">Select Payment Method</h2>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-sky-200">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>256-Bit SSL Encrypted</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <!-- Payment Method Selector Tabs -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6" role="tablist" aria-label="Payment Methods">
+                            <button type="button" data-method="UPI" class="payment-tab active flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-mcc-600 bg-mcc-50 text-mcc-900 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                                <i class="fa-solid fa-qrcode text-xl text-mcc-700"></i>
+                                <span>UPI</span>
+                            </button>
+                            <button type="button" data-method="Wallet" class="payment-tab flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                                <i class="fa-solid fa-wallet text-xl text-slate-500"></i>
+                                <span>Wallet</span>
+                            </button>
+                            <button type="button" data-method="Card" class="payment-tab flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                                <i class="fa-regular fa-credit-card text-xl text-slate-500"></i>
+                                <span>Credit / Debit Card</span>
+                            </button>
+                            <button type="button" data-method="NetBanking" class="payment-tab flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                                <i class="fa-solid fa-building-columns text-xl text-slate-500"></i>
+                                <span>Internet Banking</span>
+                            </button>
+                        </div>
+
+                        <!-- Payment Method Dynamic Panels -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                            
+                            <!-- Panel 1: UPI -->
+                            <div id="panel-UPI" class="payment-panel space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-sm font-bold text-slate-800">Pay via Unified Payments Interface (UPI)</h3>
+                                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                                        <span class="px-2 py-0.5 bg-white border border-slate-200 rounded">GPay</span>
+                                        <span class="px-2 py-0.5 bg-white border border-slate-200 rounded">PhonePe</span>
+                                        <span class="px-2 py-0.5 bg-white border border-slate-200 rounded">BHIM</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="upiId" class="block text-xs font-semibold text-slate-700 mb-1.5">Enter Virtual Payment Address (UPI ID)</label>
+                                    <input type="text" id="upiId" placeholder="e.g. candidate@okaxis or 64446548946@upi"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-mcc-600">
+                                    <p class="text-xs text-slate-500 mt-1.5">A collect request of INR 3,500.00 will be triggered on your UPI app.</p>
+                                </div>
+                            </div>
+
+                            <!-- Panel 2: Wallet -->
+                            <div id="panel-Wallet" class="payment-panel hidden space-y-4">
+                                <h3 class="text-sm font-bold text-slate-800">Select Digital Wallet</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-mcc-600 transition">
+                                        <input type="radio" name="walletProvider" value="Paytm Wallet" checked class="text-mcc-600 focus:ring-mcc-600">
+                                        <span class="text-sm font-semibold text-slate-800">Paytm</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-mcc-600 transition">
+                                        <input type="radio" name="walletProvider" value="PhonePe Wallet" class="text-mcc-600 focus:ring-mcc-600">
+                                        <span class="text-sm font-semibold text-slate-800">PhonePe</span>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-mcc-600 transition">
+                                        <input type="radio" name="walletProvider" value="Amazon Pay" class="text-mcc-600 focus:ring-mcc-600">
+                                        <span class="text-sm font-semibold text-slate-800">Amazon Pay</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label for="walletMobile" class="block text-xs font-semibold text-slate-700 mb-1.5">Wallet Linked Mobile Number (Optional)</label>
+                                    <input type="tel" id="walletMobile" maxlength="10" placeholder="Enter mobile linked to wallet"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-mcc-600">
+                                </div>
+                            </div>
+
+                            <!-- Panel 3: Credit / Debit Card -->
+                            <div id="panel-Card" class="payment-panel hidden space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-sm font-bold text-slate-800">Enter Credit / Debit Card Details</h3>
+                                    <div class="flex items-center gap-2 text-slate-500 text-lg">
+                                        <i class="fa-brands fa-cc-visa"></i>
+                                        <i class="fa-brands fa-cc-mastercard"></i>
+                                        <i class="fa-solid fa-credit-card"></i>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label for="cardNumber" class="block text-xs font-semibold text-slate-700 mb-1">Card Number</label>
+                                        <input type="text" id="cardNumber" maxlength="19" placeholder="XXXX XXXX XXXX XXXX"
+                                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-mcc-600">
+                                    </div>
+                                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                        <div>
+                                            <label for="cardExpiry" class="block text-xs font-semibold text-slate-700 mb-1">Expiry (MM/YY)</label>
+                                            <input type="text" id="cardExpiry" maxlength="5" placeholder="08/29"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-mcc-600">
+                                        </div>
+                                        <div>
+                                            <label for="cardCvv" class="block text-xs font-semibold text-slate-700 mb-1">CVV / CVC</label>
+                                            <input type="password" id="cardCvv" maxlength="3" placeholder="•••"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-mcc-600">
+                                        </div>
+                                        <div class="col-span-2 sm:col-span-1">
+                                            <label for="cardName" class="block text-xs font-semibold text-slate-700 mb-1">Name on Card</label>
+                                            <input type="text" id="cardName" placeholder="Cardholder Name"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-mcc-600">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Panel 4: Internet Banking -->
+                            <div id="panel-NetBanking" class="payment-panel hidden space-y-4">
+                                <h3 class="text-sm font-bold text-slate-800">Select Your Bank for Internet Banking</h3>
+                                <div>
+                                    <label for="bankSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Popular Indian Banks</label>
+                                    <select id="bankSelect"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-mcc-600">
+                                        <option value="">-- Choose Your Bank --</option>
+                                        <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+                                        <option value="HDFC Bank">HDFC Bank</option>
+                                        <option value="ICICI Bank">ICICI Bank</option>
+                                        <option value="Axis Bank">Axis Bank</option>
+                                        <option value="Punjab National Bank (PNB)">Punjab National Bank (PNB)</option>
+                                        <option value="Bank of Baroda">Bank of Baroda</option>
+                                        <option value="Canara Bank">Canara Bank</option>
+                                        <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                                    </select>
+                                    <p class="text-xs text-slate-500 mt-1.5">You will be securely routed to your selected bank's net banking interface.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Fee Details, FAQ Hover Balloon & Pay Action (4 cols) -->
+            <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-visible">
+                    <div class="bg-mcc-900 px-6 py-4 rounded-t-2xl">
+                        <h2 class="font-semibold text-white text-base sm:text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-receipt text-sky-300"></i>
+                            <span>Fee Summary</span>
+                        </h2>
+                    </div>
+
+                    <div class="p-6 space-y-5">
+                        <!-- Fee Line Item with Interactive FAQ Hover Balloon -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 relative">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-sm font-bold text-slate-800">Round II Refundable Security Deposit</span>
+                                    
+                                    <!-- FAQ / Info Hover Balloon Trigger -->
+                                    <div class="relative inline-block group" id="faqTooltipWrapper">
+                                        <button type="button" id="faqTriggerBtn" aria-describedby="faqBalloon" aria-label="Refundable Security Deposit FAQ Details"
+                                            class="w-6 h-6 rounded-full bg-mcc-700 hover:bg-mcc-800 focus:bg-mcc-800 text-white text-xs font-bold inline-flex items-center justify-center shadow-sm transition cursor-help focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-mcc-600">
+                                            ?
+                                        </button>
+
+                                        <!-- Hover / Focus Balloon (Tooltip) -->
+                                        <div id="faqBalloon" role="tooltip"
+                                            class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200 absolute z-50 w-72 sm:w-80 p-4 rounded-xl bg-slate-900 text-white text-xs leading-relaxed shadow-xl border border-slate-700 left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0 mt-2.5 pointer-events-none">
+                                            <!-- Balloon Arrow -->
+                                            <div class="hidden sm:block absolute -top-1.5 right-2 w-3 h-3 bg-slate-900 border-l border-t border-slate-700 rotate-45"></div>
+                                            <div class="flex items-start gap-2.5">
+                                                <i class="fa-solid fa-circle-info text-sky-400 text-sm mt-0.5 shrink-0"></i>
+                                                <div>
+                                                    <p class="font-bold text-sky-300 mb-1">Refund Policy & Deposit Info</p>
+                                                    <p class="text-slate-100">
+                                                        Round I Refundable Security Deposit: The refundable fee of INR 3,500 will be credited back to the original payment method if the candidate does not take any admission.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 pt-3 border-t border-slate-200 flex items-baseline justify-between">
+                                <span class="text-xs font-medium text-slate-500">Deposit Amount (Locked)</span>
+                                <span class="text-lg font-bold text-slate-900">INR 3,500.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Fee Breakdown -->
+                        <div class="space-y-2.5 text-sm">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Counseling Round</span>
+                                <span class="font-semibold text-slate-800">Round II (UG)</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>Security Deposit</span>
+                                <span class="font-medium text-slate-800">₹ 3,500.00</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>Portal Processing Fee</span>
+                                <span class="font-medium text-emerald-600">₹ 0.00 (Waived)</span>
+                            </div>
+                            <hr class="border-slate-200 my-2">
+                            <div class="flex justify-between items-center text-base font-bold text-mcc-900">
+                                <span>Total Payable</span>
+                                <span class="text-xl">INR 3,500.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Verification Guardrail Notice -->
+                        <div id="verificationReminder" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2">
+                            <i class="fa-solid fa-triangle-exclamation mt-0.5 text-amber-600"></i>
+                            <span>Please verify your registered phone number (<code class="font-bold"></code>) in Step 1 before submitting payment.</span>
+                        </div>
+
+                        <!-- Pay & Submit Button -->
+                        <button type="button" id="paySubmitBtn"
+                            class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-shield-check"></i>
+                            <span>Pay INR 3,500 & Submit</span>
+                        </button>
+
+                        <p class="text-[11px] text-center text-slate-500 leading-normal">
+                            By clicking "Pay INR 3,500 & Submit", you agree to the MCC NEET UG Counseling terms & refund guidelines.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- PAYMENT CONFIRMATION RECEIPT VIEW (Shown after successful payment) -->
+        <div id="confirmationReceiptView" class="hidden max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+                <!-- Receipt Top Success Banner -->
+                <div class="bg-emerald-600 text-white px-6 py-8 text-center">
+                    <div class="w-16 h-16 rounded-full bg-white/20 mx-auto flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-check text-3xl text-white"></i>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-800/60 text-emerald-100 text-xs font-bold uppercase tracking-wider mb-2">
+                        Payment Status: SUCCESS
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">Payment Confirmation Receipt</h2>
+                    <p class="text-emerald-100 text-sm mt-1">Medical Counseling Committee (MCC) • Round I Refundable Security Deposit</p>
+                </div>
+
+                <!-- Receipt Details Body -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Transaction Highlight Bar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div>
+                            <span class="block text-xs text-slate-500 uppercase font-semibold">Transaction ID</span>
+                            <span id="receiptTxnId" class="text-sm font-mono font-bold text-slate-900">MCC2026XXXXXXX</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-500 uppercase font-semibold">Date & Time</span>
+                            <span id="receiptDateTime" class="text-sm font-semibold text-slate-900">--</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-500 uppercase font-semibold">Amount Paid</span>
+                            <span class="text-base font-bold text-emerald-700">INR 3,500.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Candidate & Payment Details Table -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                            <tbody class="divide-y divide-slate-200">
+                                <tr class="bg-white">
+                                    <th class="py-3 px-4 font-semibold text-slate-600 w-2/5">Candidate Full Name</th>
+                                    <td id="receiptName" class="py-3 px-4 font-bold text-slate-900">--</td>
+                                </tr>
+                                <tr class="bg-slate-50/60">
+                                    <th class="py-3 px-4 font-semibold text-slate-600">NEET UG Roll Number</th>
+                                    <td id="receiptRollNo" class="py-3 px-4 font-mono font-bold text-slate-900">--</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <th class="py-3 px-4 font-semibold text-slate-600">Registered Email</th>
+                                    <td id="receiptEmail" class="py-3 px-4 text-slate-800">--</td>
+                                </tr>
+                                <tr class="bg-slate-50/60">
+                                    <th class="py-3 px-4 font-semibold text-slate-600">Category</th>
+                                    <td id="receiptCategory" class="py-3 px-4 text-slate-800">--</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <th class="py-3 px-4 font-semibold text-slate-600">Verified Mobile Number</th>
+                                    <td class="py-3 px-4 font-mono font-semibold text-emerald-700">
+                                        <i class="fa-solid fa-circle-check mr-1"></i>+91 <span id="receiptPhone">7439108810</span>
+                                    </td>
+                                </tr>
+                                <tr class="bg-slate-50/60">
+                                    <th class="py-3 px-4 font-semibold text-slate-600">Fee Description</th>
+                                    <td class="py-3 px-4 font-medium text-slate-800">Round I Refundable Security Deposit</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <th class="py-3 px-4 font-semibold text-slate-600">Payment Method</th>
+                                    <td id="receiptMethod" class="py-3 px-4 font-semibold text-slate-900">--</td>
+                                </tr>
+                                <tr class="bg-slate-50/60">
+                                    <th class="py-3 px-4 font-semibold text-slate-600">Transaction Status</th>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                            <i class="fa-solid fa-check-circle"></i> SUCCESS
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Refund Policy Note -->
+                    <div class="p-4 rounded-xl bg-mcc-50 border border-mcc-200 text-xs text-mcc-900 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-mcc-700 text-base mt-0.5"></i>
+                        <p>
+                            <strong>Refund Policy Note:</strong> Round I Refundable Security Deposit: The refundable fee of INR 3,500 will be credited back to the original payment method if the candidate does not take any admission.
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons: Download Payment Confirmation & New Payment -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                        <button type="button" id="downloadReceiptBtn"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-mcc-800 hover:bg-mcc-900 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-file-arrow-down text-base"></i>
+                            <span>Download Payment Confirmation</span>
+                        </button>
+                        <button type="button" id="resetPortalBtn"
+                            class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Return to Portal</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 Medical Counseling Committee (MCC) - NEET UG Counseling Portal .</p>
+            <p> • All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // State variables
+            const EXPECTED_PHONE = '7439108810';
+            let isPhoneVerified = false;
+            let selectedPaymentMethod = 'UPI';
+            let latestReceiptData = null;
+
+            // DOM References
+            const phoneInput = document.getElementById('phoneInput');
+            const verifyPhoneBtn = document.getElementById('verifyPhoneBtn');
+            const phoneVerificationFeedback = document.getElementById('phoneVerificationFeedback');
+            const phoneStatusIcon = document.getElementById('phoneStatusIcon');
+            const phoneStatusText = document.getElementById('phoneStatusText');
+            const verificationReminder = document.getElementById('verificationReminder');
+
+            const paymentTabs = document.querySelectorAll('.payment-tab');
+            const paymentPanels = document.querySelectorAll('.payment-panel');
+            const paySubmitBtn = document.getElementById('paySubmitBtn');
+
+            const paymentPortalView = document.getElementById('paymentPortalView');
+            const confirmationReceiptView = document.getElementById('confirmationReceiptView');
+            const downloadReceiptBtn = document.getElementById('downloadReceiptBtn');
+            const resetPortalBtn = document.getElementById('resetPortalBtn');
+
+            // Input formatting helpers (restrict numeric inputs cleanly)
+            const neetRollInput = document.getElementById('neetRollNo');
+            neetRollInput.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+            });
+
+            phoneInput.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                // Reset verification status if user modifies number after verifying
+                if (isPhoneVerified && e.target.value !== EXPECTED_PHONE) {
+                    isPhoneVerified = false;
+                    phoneVerificationFeedback.classList.add('hidden');
+                    verificationReminder.classList.remove('hidden');
+                }
+            });
+
+            // Card number formatting (groups of 4)
+            const cardNumberInput = document.getElementById('cardNumber');
+            cardNumberInput.addEventListener('input', (e) => {
+                let digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+                e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+            });
+
+            // Card expiry formatting (MM/YY)
+            const cardExpiryInput = document.getElementById('cardExpiry');
+            cardExpiryInput.addEventListener('input', (e) => {
+                let digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+                if (digits.length >= 3) {
+                    e.target.value = digits.slice(0, 2) + '/' + digits.slice(2);
+                } else {
+                    e.target.value = digits;
+                }
+            });
+
+            // 1. Registered Phone Number Verification Logic
+            verifyPhoneBtn.addEventListener('click', () => {
+                const enteredNumber = phoneInput.value.trim();
+                phoneVerificationFeedback.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'border');
+
+                if (enteredNumber === EXPECTED_PHONE) {
+                    isPhoneVerified = true;
+                    phoneVerificationFeedback.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-800');
+                    phoneStatusIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-base';
+                    phoneStatusText.textContent = 'Verified: Registered phone number matches records.';
+                    verificationReminder.classList.add('hidden');
+                    hideMessage();
+                } else {
+                    isPhoneVerified = false;
+                    phoneVerificationFeedback.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-800');
+                    phoneStatusIcon.className = 'fa-solid fa-circle-xmark text-rose-600 text-base';
+                    phoneStatusText.textContent = 'Wrong phone number: Does not match registered NEET UG records.';
+                    verificationReminder.classList.remove('hidden');
+                }
+            });
+
+            // 2. Payment Method Tab Switching
+            paymentTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const method = tab.getAttribute('data-method');
+                    selectedPaymentMethod = method;
+
+                    // Update tab styling
+                    paymentTabs.forEach(t => {
+                        t.classList.remove('active', 'border-2', 'border-mcc-600', 'bg-mcc-50', 'text-mcc-900');
+                        t.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700');
+                        const icon = t.querySelector('i');
+                        if (icon) {
+                            icon.classList.remove('text-mcc-700');
+                            icon.classList.add('text-slate-500');
+                        }
+                    });
+
+                    tab.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700');
+                    tab.classList.add('active', 'border-2', 'border-mcc-600', 'bg-mcc-50', 'text-mcc-900');
+                    const activeIcon = tab.querySelector('i');
+                    if (activeIcon) {
+                        activeIcon.classList.remove('text-slate-500');
+                        activeIcon.classList.add('text-mcc-700');
+                    }
+
+                    // Show active payment panel
+                    paymentPanels.forEach(panel => panel.classList.add('hidden'));
+                    const targetPanel = document.getElementById(`panel-${method}`);
+                    if (targetPanel) targetPanel.classList.remove('hidden');
+                });
+            });
+
+            // 3. Form Validation & Payment Submission Simulation
+            paySubmitBtn.addEventListener('click', () => {
+                hideMessage();
+
+                const nameVal = document.getElementById('studentName').value.trim();
+                const rollVal = document.getElementById('neetRollNo').value.trim();
+                const emailVal = document.getElementById('studentEmail').value.trim();
+                const categoryVal = document.getElementById('studentCategory').value;
+
+                // Reset inline errors
+                document.getElementById('nameError').classList.add('hidden');
+                document.getElementById('rollError').classList.add('hidden');
+                document.getElementById('emailError').classList.add('hidden');
+                document.getElementById('categoryError').classList.add('hidden');
+
+                let hasErrors = false;
+
+                if (!nameVal || nameVal.length < 2) {
+                    document.getElementById('nameError').classList.remove('hidden');
+                    hasErrors = true;
+                }
+
+                if (!/^\d{10}$/.test(rollVal)) {
+                    document.getElementById('rollError').classList.remove('hidden');
+                    hasErrors = true;
+                }
+
+                if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                    document.getElementById('emailError').classList.remove('hidden');
+                    hasErrors = true;
+                }
+
+                if (!categoryVal) {
+                    document.getElementById('categoryError').classList.remove('hidden');
+                    hasErrors = true;
+                }
+
+                if (hasErrors) {
+                    showMessage('error', 'Incomplete Candidate Details', 'Please fill in all required student details accurately before proceeding to payment.');
+                    return;
+                }
+
+                // Enforce phone number verification
+                if (!isPhoneVerified || phoneInput.value.trim() !== EXPECTED_PHONE) {
+                    showMessage('error', 'Phone Verification Required', 'Please enter registered mobile number 7439108810 and click "Verify Number" before submitting payment.');
+                    phoneInput.focus();
+                    return;
+                }
+
+                // Validate selected payment method details
+                let paymentMethodLabel = selectedPaymentMethod;
+                if (selectedPaymentMethod === 'UPI') {
+                    const upiId = document.getElementById('upiId').value.trim();
+                    if (!upiId || !upiId.includes('@')) {
+                        showMessage('error', 'Invalid UPI ID', 'Please enter a valid UPI ID (e.g., candidate@okaxis) to proceed.');
+                        document.getElementById('upiId').focus();
+                        return;
+                    }
+                    paymentMethodLabel = `UPI (${upiId})`;
+                } else if (selectedPaymentMethod === 'Wallet') {
+                    const chosenWallet = document.querySelector('input[name="walletProvider"]:checked').value;
+                    paymentMethodLabel = `Digital Wallet (${chosenWallet})`;
+                } else if (selectedPaymentMethod === 'Card') {
+                    const cardNum = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                    const cardExp = document.getElementById('cardExpiry').value.trim();
+                    const cardCvv = document.getElementById('cardCvv').value.trim();
+                    if (cardNum.length < 13 || cardExp.length < 5 || cardCvv.length < 3) {
+                        showMessage('error', 'Incomplete Card Information', 'Please enter valid card number, expiry date (MM/YY), and 3-digit CVV.');
+                        return;
+                    }
+                    paymentMethodLabel = `Credit/Debit Card (•••• ${cardNum.slice(-4)})`;
+                } else if (selectedPaymentMethod === 'NetBanking') {
+                    const bank = document.getElementById('bankSelect').value;
+                    if (!bank) {
+                        showMessage('error', 'Bank Selection Required', 'Please choose your bank from the Internet Banking dropdown.');
+                        document.getElementById('bankSelect').focus();
+                        return;
+                    }
+                    paymentMethodLabel = `Internet Banking (${bank})`;
+                }
+
+                // Simulate payment processing state
+                paySubmitBtn.disabled = true;
+                paySubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Processing Payment of INR 3,500...</span>';
+
+                setTimeout(() => {
+                    // Generate Transaction Receipt Data
+                    const now = new Date();
+                    const formattedDate = now.toLocaleString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: true
+                    });
+                    const randomDigits = Math.floor(10000000 + Math.random() * 90000000);
+                    const txnId = `MCCUG${now.getFullYear()}${randomDigits}`;
+
+                    latestReceiptData = {
+                        txnId,
+                        dateTime: formattedDate,
+                        studentName: nameVal.toUpperCase(),
+                        rollNo: rollVal,
+                        email: emailVal,
+                        category: categoryVal,
+                        phone: EXPECTED_PHONE,
+                        paymentMethod: paymentMethodLabel,
+                        amount: 'INR 3,500.00',
+                        status: 'SUCCESS'
+                    };
+
+                    // Populate Receipt View
+                    document.getElementById('receiptTxnId').textContent = latestReceiptData.txnId;
+                    document.getElementById('receiptDateTime').textContent = latestReceiptData.dateTime;
+                    document.getElementById('receiptName').textContent = latestReceiptData.studentName;
+                    document.getElementById('receiptRollNo').textContent = latestReceiptData.rollNo;
+                    document.getElementById('receiptEmail').textContent = latestReceiptData.email;
+                    document.getElementById('receiptCategory').textContent = latestReceiptData.category;
+                    document.getElementById('receiptPhone').textContent = latestReceiptData.phone;
+                    document.getElementById('receiptMethod').textContent = latestReceiptData.paymentMethod;
+
+                    // Switch to Confirmation Receipt View
+                    paymentPortalView.classList.add('hidden');
+                    confirmationReceiptView.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    // Reset button state
+                    paySubmitBtn.disabled = false;
+                    paySubmitBtn.innerHTML = '<i class="fa-solid fa-shield-check"></i> <span>Pay INR 3,500 & Submit</span>';
+                }, 1200);
+            });
+
+            // 4. Download Payment Confirmation Receipt (Clean Formatted HTML Receipt File)
+            downloadReceiptBtn.addEventListener('click', () => {
+                if (!latestReceiptData) return;
+
+                const receiptHtmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MCC Payment Confirmation - ${latestReceiptData.txnId}</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8fafc; color: #1e293b; padding: 30px; }
+  .receipt-box { max-width: 720px; margin: auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
+  .header { background: #0c4a6e; color: #ffffff; padding: 24px; text-align: center; }
+  .header h1 { margin: 0; font-size: 20px; }
+  .header p { margin: 4px 0 0; font-size: 13px; color: #bae6fd; }
+  .status-bar { background: #ecfdf5; color: #065f46; padding: 12px 24px; font-weight: bold; font-size: 14px; border-bottom: 1px solid #a7f3d0; display: flex; justify-content: space-between; }
+  .content { padding: 24px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+  th { color: #475569; width: 42%; background: #f8fafc; }
+  .note { margin-top: 20px; padding: 14px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; font-size: 12px; color: #0c4a6e; }
+  .footer { text-align: center; font-size: 11px; color: #64748b; padding: 16px; border-top: 1px solid #e2e8f0; }
+</style>
+</head>
+<body>
+  <div class="receipt-box">
+    <div class="header">
+      <h1>MEDICAL COUNSELING COMMITTEE (MCC)</h1>
+      <p>NEET UG Counseling Payment Confirmation Receipt (Prototype)</p>
+    </div>
+    <div class="status-bar">
+      <span>TRANSACTION STATUS: ${latestReceiptData.status}</span>
+      <span>AMOUNT PAID: ${latestReceiptData.amount}</span>
+    </div>
+    <div class="content">
+      <table>
+        <tr><th>Transaction ID</th><td><strong>${latestReceiptData.txnId}</strong></td></tr>
+        <tr><th>Date & Time</th><td>${latestReceiptData.dateTime}</td></tr>
+        <tr><th>Candidate Full Name</th><td>${latestReceiptData.studentName}</td></tr>
+        <tr><th>NEET UG Roll Number</th><td>${latestReceiptData.rollNo}</td></tr>
+        <tr><th>Registered Email</th><td>${latestReceiptData.email}</td></tr>
+        <tr><th>Candidate Category</th><td>${latestReceiptData.category}</td></tr>
+        <tr><th>Verified Registered Mobile</th><td>+91 ${latestReceiptData.phone}</td></tr>
+        <tr><th>Fee Particulars</th><td>Round I Refundable Security Deposit</td></tr>
+        <tr><th>Payment Mode</th><td>${latestReceiptData.paymentMethod}</td></tr>
+        <tr><th>Total Amount Paid</th><td><strong>${latestReceiptData.amount}</strong></td></tr>
+      </table>
+      <div class="note">
+        <strong>Refund Policy:</strong> Round I Refundable Security Deposit: The refundable fee of INR 3,500 will be credited back to the original payment method if the candidate does not take any admission.
+      </div>
+    </div>
+    <div class="footer">
+      This is a computer-generated payment confirmation receipt from the MCC NEET UG Counseling Portal Prototype.
+    </div>
+  </div>
+</body>
+</html>`;
+
+                const blob = new Blob([receiptHtmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const downloadLink = document.createElement('a');
+                downloadLink.href = url;
+                downloadLink.download = `MCC_Payment_Confirmation_${latestReceiptData.rollNo}_${latestReceiptData.txnId}.html`;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+                URL.revokeObjectURL(url);
+
+                showMessage('success', 'Receipt Downloaded', 'Your Payment Confirmation Receipt has been downloaded to your device.');
+            });
+
+            // 5. Return to Portal / Reset View
+            resetPortalBtn.addEventListener('click', () => {
+                confirmationReceiptView.classList.add('hidden');
+                paymentPortalView.classList.remove('hidden');
+                hideMessage();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Custom Notification Banner Functions
+        function showMessage(type, title, body) {
+            const box = document.getElementById('messageBox');
+            const icon = document.getElementById('messageIcon');
+            const titleEl = document.getElementById('messageTitle');
+            const bodyEl = document.getElementById('messageBody');
+
+            box.className = 'mb-6 p-4 rounded-xl border flex items-start justify-between gap-3 transition-all duration-300 shadow-sm';
+            if (type === 'error') {
+                box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+                icon.className = 'fa-solid fa-circle-exclamation mt-0.5 text-lg text-rose-600';
+            } else {
+                box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                icon.className = 'fa-solid fa-circle-check mt-0.5 text-lg text-emerald-600';
+            }
+
+            titleEl.textContent = title;
+            bodyEl.textContent = body;
+            box.classList.remove('hidden');
+        }
+
+        function hideMessage() {
+            const box = document.getElementById('messageBox');
+            box.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
